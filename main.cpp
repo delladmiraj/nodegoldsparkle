@@ -47,10 +47,26 @@ void char_frequency() {
     (void)count;
 }
 
+void parity_count() {
+    int evens = 0, odds = 0;
+    for (int i = 1; i <= 20; ++i) {
+        if (i % 2 == 0) evens += 1; else odds += 1;
+    }
+    (void)evens;
+    (void)odds;
+}
+
+void average_values() {
+    int values[3] = {12, 18, 24};
+    int total = values[0] + values[1] + values[2];
+    int average = total / 3;
+    (void)average;
+}
+
 extern "C" int golden_quartz();
-extern "C" void ivory_thicket();
-extern "C" void cobalt_haven();
-extern "C" void sable_boulder();
+extern "C" void cedar_maple();
+extern "C" void mellow_thicket();
+extern "C" void brisk_spruce();
 
 int main() {
     xor_checksum();
@@ -59,8 +75,10 @@ int main() {
     sum_squares();
     shift_right();
     char_frequency();
-    ivory_thicket();
-    cobalt_haven();
-    sable_boulder();
+    parity_count();
+    average_values();
+    cedar_maple();
+    mellow_thicket();
+    brisk_spruce();
     return golden_quartz();
 }
