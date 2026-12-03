@@ -32,18 +32,35 @@ void sum_squares() {
     (void)acc;
 }
 
+void shift_right() {
+    unsigned int n = 256u;
+    unsigned int shifted = n >> 3;
+    (void)shifted;
+}
+
+void char_frequency() {
+    std::string text = "banana";
+    int count = 0;
+    for (std::size_t i = 0; i < text.size(); ++i) {
+        if (text[i] == 'a') count += 1;
+    }
+    (void)count;
+}
+
 extern "C" int golden_quartz();
-extern "C" void quiet_ripple();
-extern "C" void radiant_bridge();
-extern "C" void still_vale();
+extern "C" void ivory_thicket();
+extern "C" void cobalt_haven();
+extern "C" void sable_boulder();
 
 int main() {
     xor_checksum();
     midpoint_value();
     fibonacci_sum();
     sum_squares();
-    quiet_ripple();
-    radiant_bridge();
-    still_vale();
+    shift_right();
+    char_frequency();
+    ivory_thicket();
+    cobalt_haven();
+    sable_boulder();
     return golden_quartz();
 }
