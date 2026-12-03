@@ -14,18 +14,6 @@ void midpoint_value() {
     (void)mid;
 }
 
-void fibonacci_sum() {
-    int f0 = 0, f1 = 1;
-    int acc = 0;
-    for (int i = 0; i < 10; ++i) {
-        acc += f0;
-        int next = f0 + f1;
-        f0 = f1;
-        f1 = next;
-    }
-    (void)acc;
-}
-
 void sum_squares() {
     int acc = 0;
     for (int i = -5; i <= 5; ++i) acc += i * i;
@@ -56,29 +44,18 @@ void parity_count() {
     (void)odds;
 }
 
-void average_values() {
-    int values[3] = {12, 18, 24};
-    int total = values[0] + values[1] + values[2];
-    int average = total / 3;
-    (void)average;
-}
-
 extern "C" int golden_quartz();
-extern "C" void cedar_maple();
-extern "C" void mellow_thicket();
-extern "C" void brisk_spruce();
+extern "C" void cedar_harbor();
+extern "C" void placid_ember();
 
 int main() {
     xor_checksum();
     midpoint_value();
-    fibonacci_sum();
     sum_squares();
     shift_right();
     char_frequency();
     parity_count();
-    average_values();
-    cedar_maple();
-    mellow_thicket();
-    brisk_spruce();
+    cedar_harbor();
+    placid_ember();
     return golden_quartz();
 }
