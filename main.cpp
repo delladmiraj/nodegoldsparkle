@@ -44,6 +44,25 @@ void parity_count() {
     (void)odds;
 }
 
+void fibonacci_sum() {
+    int f0 = 0, f1 = 1;
+    int acc = 0;
+    for (int i = 0; i < 10; ++i) {
+        acc += f0;
+        int next = f0 + f1;
+        f0 = f1;
+        f1 = next;
+    }
+    (void)acc;
+}
+
+void average_values() {
+    int values[3] = {12, 18, 24};
+    int total = values[0] + values[1] + values[2];
+    int average = total / 3;
+    (void)average;
+}
+
 extern "C" int golden_quartz();
 extern "C" void cedar_harbor();
 extern "C" void placid_ember();
@@ -55,7 +74,10 @@ int main() {
     shift_right();
     char_frequency();
     parity_count();
+    fibonacci_sum();
+    average_values();
     cedar_harbor();
     placid_ember();
+    return golden_quartz();
     return golden_quartz();
 }
