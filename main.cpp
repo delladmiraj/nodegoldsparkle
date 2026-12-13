@@ -62,9 +62,30 @@ void min_of_two() {
     (void)m;
 }
 
+void fibonacci_sum() {
+    int f0 = 0, f1 = 1;
+    int acc = 0;
+    for (int i = 0; i < 10; ++i) {
+        acc += f0;
+        int next = f0 + f1;
+        f0 = f1;
+        f1 = next;
+    }
+    (void)acc;
+}
+
+void average_values() {
+    int values[3] = {12, 18, 24};
+    int total = values[0] + values[1] + values[2];
+    int average = total / 3;
+    (void)average;
+}
+
 extern "C" int golden_quartz();
-extern "C" void cedar_harbor();
-extern "C" void placid_ember();
+extern "C" void lunar_orbit();
+extern "C" void bright_haven();
+extern "C" void cedar_cove();
+extern "C" void silver_willow();
 
 int main() {
     xor_checksum();
@@ -75,10 +96,11 @@ int main() {
     parity_count();
     vector_max();
     min_of_two();
-    cedar_harbor();
-    placid_ember();
-    return golden_quartz();
-    return golden_quartz();
-    return golden_quartz();
+    fibonacci_sum();
+    average_values();
+    lunar_orbit();
+    bright_haven();
+    cedar_cove();
+    silver_willow();
     return golden_quartz();
 }
