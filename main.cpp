@@ -81,11 +81,32 @@ void average_values() {
     (void)average;
 }
 
+void sort_small() {
+    int values[4] = {9, 3, 7, 1};
+    for (int i = 0; i < 4; ++i) {
+        for (int j = i + 1; j < 4; ++j) {
+            if (values[j] < values[i]) {
+                int t = values[i];
+                values[i] = values[j];
+                values[j] = t;
+            }
+        }
+    }
+    (void)values[0];
+}
+
+void is_prime() {
+    int n = 97;
+    bool prime = (n > 1);
+    for (int d = 2; d * d <= n; ++d) {
+        if (n % d == 0) { prime = false; break; }
+    }
+    (void)prime;
+}
+
 extern "C" int golden_quartz();
-extern "C" void lunar_orbit();
-extern "C" void bright_haven();
-extern "C" void cedar_cove();
-extern "C" void silver_willow();
+extern "C" void hidden_kite();
+extern "C" void cedar_delta();
 
 int main() {
     xor_checksum();
@@ -98,9 +119,9 @@ int main() {
     min_of_two();
     fibonacci_sum();
     average_values();
-    lunar_orbit();
-    bright_haven();
-    cedar_cove();
-    silver_willow();
+    sort_small();
+    is_prime();
+    hidden_kite();
+    cedar_delta();
     return golden_quartz();
 }
