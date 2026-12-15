@@ -104,6 +104,18 @@ void is_prime() {
     (void)prime;
 }
 
+void triangular_number() {
+    int n = 12;
+    int tri = n * (n + 1) / 2;
+    (void)tri;
+}
+
+void square_value() {
+    int x = 12;
+    int square = x * x;
+    (void)square;
+}
+
 extern "C" int golden_quartz();
 extern "C" void hidden_kite();
 extern "C" void cedar_delta();
@@ -121,7 +133,10 @@ int main() {
     average_values();
     sort_small();
     is_prime();
+    triangular_number();
+    square_value();
     hidden_kite();
     cedar_delta();
+    return golden_quartz();
     return golden_quartz();
 }
