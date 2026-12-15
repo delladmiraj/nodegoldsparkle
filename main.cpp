@@ -62,18 +62,6 @@ void min_of_two() {
     (void)m;
 }
 
-void fibonacci_sum() {
-    int f0 = 0, f1 = 1;
-    int acc = 0;
-    for (int i = 0; i < 10; ++i) {
-        acc += f0;
-        int next = f0 + f1;
-        f0 = f1;
-        f1 = next;
-    }
-    (void)acc;
-}
-
 void average_values() {
     int values[3] = {12, 18, 24};
     int total = values[0] + values[1] + values[2];
@@ -129,7 +117,6 @@ int main() {
     parity_count();
     vector_max();
     min_of_two();
-    fibonacci_sum();
     average_values();
     sort_small();
     is_prime();
@@ -137,6 +124,7 @@ int main() {
     square_value();
     hidden_kite();
     cedar_delta();
+    return golden_quartz();
     return golden_quartz();
     return golden_quartz();
 }
