@@ -104,6 +104,24 @@ void square_value() {
     (void)square;
 }
 
+void fibonacci_sum() {
+    int f0 = 0, f1 = 1;
+    int acc = 0;
+    for (int i = 0; i < 10; ++i) {
+        acc += f0;
+        int next = f0 + f1;
+        f0 = f1;
+        f1 = next;
+    }
+    (void)acc;
+}
+
+void count_down() {
+    int acc = 0;
+    for (int i = 8; i > 0; --i) acc += i;
+    (void)acc;
+}
+
 extern "C" int golden_quartz();
 extern "C" void hidden_kite();
 extern "C" void cedar_delta();
@@ -122,8 +140,11 @@ int main() {
     is_prime();
     triangular_number();
     square_value();
+    fibonacci_sum();
+    count_down();
     hidden_kite();
     cedar_delta();
+    return golden_quartz();
     return golden_quartz();
     return golden_quartz();
     return golden_quartz();
