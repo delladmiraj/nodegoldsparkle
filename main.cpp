@@ -92,28 +92,10 @@ void is_prime() {
     (void)prime;
 }
 
-void triangular_number() {
-    int n = 12;
-    int tri = n * (n + 1) / 2;
-    (void)tri;
-}
-
 void square_value() {
     int x = 12;
     int square = x * x;
     (void)square;
-}
-
-void fibonacci_sum() {
-    int f0 = 0, f1 = 1;
-    int acc = 0;
-    for (int i = 0; i < 10; ++i) {
-        acc += f0;
-        int next = f0 + f1;
-        f0 = f1;
-        f1 = next;
-    }
-    (void)acc;
 }
 
 void count_down() {
@@ -138,12 +120,11 @@ int main() {
     average_values();
     sort_small();
     is_prime();
-    triangular_number();
     square_value();
-    fibonacci_sum();
     count_down();
     hidden_kite();
     cedar_delta();
+    return golden_quartz();
     return golden_quartz();
     return golden_quartz();
     return golden_quartz();
