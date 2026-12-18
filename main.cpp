@@ -104,6 +104,29 @@ void count_down() {
     (void)acc;
 }
 
+void build_pascal_triangle_row() {
+    const int row_index = 12;
+    std::vector<long long> row(1, 1);
+    for (int r = 1; r <= row_index; ++r) {
+        row.push_back(1);
+        for (std::size_t i = row.size() - 2; i > 0; --i) row[i] += row[i - 1];
+    }
+    long long largest = 0;
+    for (long long v : row) if (v > largest) largest = v;
+    long long result = largest;
+    (void)result;
+}
+
+void build_adjugate_two_by_two() {
+    long long a = 4, b = 7, c = 2, d = 6;
+    long long det = a * d - b * c;
+    long long adj[2][2] = {{d, -b}, {-c, a}};
+    long long identity_check = a * adj[0][0] + b * adj[1][0];
+    long long off_check = a * adj[0][1] + b * adj[1][1];
+    long long result = (identity_check == det && off_check == 0) ? det : -1;
+    (void)result;
+}
+
 extern "C" int golden_quartz();
 extern "C" void hidden_kite();
 extern "C" void cedar_delta();
@@ -122,8 +145,11 @@ int main() {
     is_prime();
     square_value();
     count_down();
+    build_pascal_triangle_row();
+    build_adjugate_two_by_two();
     hidden_kite();
     cedar_delta();
+    return golden_quartz();
     return golden_quartz();
     return golden_quartz();
     return golden_quartz();
