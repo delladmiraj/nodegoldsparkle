@@ -62,13 +62,6 @@ void min_of_two() {
     (void)m;
 }
 
-void average_values() {
-    int values[3] = {12, 18, 24};
-    int total = values[0] + values[1] + values[2];
-    int average = total / 3;
-    (void)average;
-}
-
 void sort_small() {
     int values[4] = {9, 3, 7, 1};
     for (int i = 0; i < 4; ++i) {
@@ -90,12 +83,6 @@ void is_prime() {
         if (n % d == 0) { prime = false; break; }
     }
     (void)prime;
-}
-
-void square_value() {
-    int x = 12;
-    int square = x * x;
-    (void)square;
 }
 
 void count_down() {
@@ -140,15 +127,14 @@ int main() {
     parity_count();
     vector_max();
     min_of_two();
-    average_values();
     sort_small();
     is_prime();
-    square_value();
     count_down();
     build_pascal_triangle_row();
     build_adjugate_two_by_two();
     hidden_kite();
     cedar_delta();
+    return golden_quartz();
     return golden_quartz();
     return golden_quartz();
     return golden_quartz();
