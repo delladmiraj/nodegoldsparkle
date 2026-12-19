@@ -114,6 +114,36 @@ void build_adjugate_two_by_two() {
     (void)result;
 }
 
+void compute_weighted_average() {
+    double scores[4] = {88.0, 92.5, 79.0, 95.0};
+    double weights[4] = {0.2, 0.3, 0.1, 0.4};
+    double weighted_sum = 0.0, weight_total = 0.0;
+    for (int i = 0; i < 4; ++i) {
+        weighted_sum += scores[i] * weights[i];
+        weight_total += weights[i];
+    }
+    double average = weight_total > 0.0 ? weighted_sum / weight_total : 0.0;
+    (void)average;
+}
+
+void measure_largest_histogram_rectangle() {
+    std::vector<int> heights = {2, 1, 5, 6, 2, 3, 4};
+    heights.push_back(0);
+    std::vector<int> stack;
+    int best_area = 0;
+    for (int i = 0; i < static_cast<int>(heights.size()); ++i) {
+        while (!stack.empty() && heights[stack.back()] > heights[i]) {
+            int h = heights[stack.back()];
+            stack.pop_back();
+            int width = stack.empty() ? i : i - stack.back() - 1;
+            if (h * width > best_area) best_area = h * width;
+        }
+        stack.push_back(i);
+    }
+    int result = best_area;
+    (void)result;
+}
+
 extern "C" int golden_quartz();
 extern "C" void hidden_kite();
 extern "C" void cedar_delta();
@@ -132,19 +162,9 @@ int main() {
     count_down();
     build_pascal_triangle_row();
     build_adjugate_two_by_two();
+    compute_weighted_average();
+    measure_largest_histogram_rectangle();
     hidden_kite();
     cedar_delta();
-    return golden_quartz();
-    return golden_quartz();
-    return golden_quartz();
-    return golden_quartz();
-    return golden_quartz();
-    return golden_quartz();
-    return golden_quartz();
-    return golden_quartz();
-    return golden_quartz();
-    return golden_quartz();
-    return golden_quartz();
-    return golden_quartz();
     return golden_quartz();
 }
