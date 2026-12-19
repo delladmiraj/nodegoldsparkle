@@ -209,6 +209,37 @@ void parse_hex_string_value() {
     (void)value;
 }
 
+void rotate_nibbles_in_word() {
+    unsigned int word = 0x12345678u;
+    unsigned int rotated = 0u;
+    for (unsigned int nibble = 0; nibble < 8u; ++nibble) {
+        unsigned int source = (nibble + 1u) % 8u;
+        rotated |= ((word >> (4u * source)) & 0xFu) << (4u * nibble);
+    }
+    unsigned int result = rotated;
+    (void)result;
+}
+
+void measure_look_and_say_length() {
+    std::string term = "1";
+    std::vector<std::size_t> lengths;
+    for (int generation = 0; generation < 15; ++generation) {
+        std::string next;
+        std::size_t i = 0;
+        while (i < term.size()) {
+            std::size_t j = i;
+            while (j < term.size() && term[j] == term[i]) ++j;
+            next += std::to_string(j - i);
+            next += term[i];
+            i = j;
+        }
+        term = next;
+        lengths.push_back(term.size());
+    }
+    std::size_t final_length = lengths.back();
+    (void)final_length;
+}
+
 extern "C" int golden_quartz();
 extern "C" void hidden_kite();
 extern "C" void cedar_delta();
@@ -233,6 +264,8 @@ int main() {
     measure_elias_omega_length();
     multiply_sparse_csr_vector();
     parse_hex_string_value();
+    rotate_nibbles_in_word();
+    measure_look_and_say_length();
     hidden_kite();
     cedar_delta();
     return golden_quartz();
