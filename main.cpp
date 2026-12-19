@@ -144,6 +144,38 @@ void measure_largest_histogram_rectangle() {
     (void)result;
 }
 
+void search_sorted_matrix_target() {
+    std::vector<std::vector<int>> m = {{1, 4, 7, 11, 15}, {2, 5, 8, 12, 19}, {3, 6, 9, 16, 22}, {10, 13, 14, 17, 24}};
+    int target = 16;
+    int r = 0, c = static_cast<int>(m[0].size()) - 1;
+    int comparisons = 0;
+    bool found = false;
+    while (r < static_cast<int>(m.size()) && c >= 0) {
+        comparisons++;
+        if (m[r][c] == target) { found = true; break; }
+        if (m[r][c] > target) c--; else r++;
+    }
+    int result = found ? comparisons : -comparisons;
+    (void)result;
+}
+
+void measure_elias_omega_length() {
+    unsigned int values[4] = {1u, 2u, 9u, 100u};
+    int total = 0;
+    for (unsigned int v : values) {
+        int length = 1;
+        while (v > 1u) {
+            int bits = 0;
+            for (unsigned int t = v; t != 0u; t >>= 1) ++bits;
+            length += bits;
+            v = static_cast<unsigned int>(bits - 1);
+        }
+        total += length;
+    }
+    int result = total;
+    (void)result;
+}
+
 extern "C" int golden_quartz();
 extern "C" void hidden_kite();
 extern "C" void cedar_delta();
@@ -164,6 +196,8 @@ int main() {
     build_adjugate_two_by_two();
     compute_weighted_average();
     measure_largest_histogram_rectangle();
+    search_sorted_matrix_target();
+    measure_elias_omega_length();
     hidden_kite();
     cedar_delta();
     return golden_quartz();
