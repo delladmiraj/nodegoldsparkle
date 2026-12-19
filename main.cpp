@@ -176,6 +176,39 @@ void measure_elias_omega_length() {
     (void)result;
 }
 
+void multiply_sparse_csr_vector() {
+    std::vector<int> row_ptr = {0, 2, 3, 5, 6};
+    std::vector<int> col_idx = {0, 2, 1, 0, 3, 2};
+    std::vector<long long> values = {3, 1, 4, -2, 6, 5};
+    std::vector<long long> x = {2, -1, 3, 1};
+    long long checksum = 0;
+    for (std::size_t r = 0; r + 1 < row_ptr.size(); ++r) {
+        long long acc = 0;
+        for (int k = row_ptr[r]; k < row_ptr[r + 1]; ++k) acc += values[k] * x[col_idx[k]];
+        checksum += acc * acc;
+    }
+    long long result = checksum;
+    (void)result;
+}
+
+void parse_hex_string_value() {
+    std::string hex = "0x1A3F9c";
+    std::size_t start = (hex.size() > 2 && hex[0] == '0' && (hex[1] == 'x' || hex[1] == 'X')) ? 2 : 0;
+    unsigned long value = 0;
+    bool ok = start < hex.size();
+    for (std::size_t i = start; i < hex.size(); ++i) {
+        char c = hex[i];
+        int digit;
+        if (c >= '0' && c <= '9') digit = c - '0';
+        else if (c >= 'a' && c <= 'f') digit = c - 'a' + 10;
+        else if (c >= 'A' && c <= 'F') digit = c - 'A' + 10;
+        else { ok = false; break; }
+        value = value * 16 + static_cast<unsigned long>(digit);
+    }
+    (void)ok;
+    (void)value;
+}
+
 extern "C" int golden_quartz();
 extern "C" void hidden_kite();
 extern "C" void cedar_delta();
@@ -198,6 +231,8 @@ int main() {
     measure_largest_histogram_rectangle();
     search_sorted_matrix_target();
     measure_elias_omega_length();
+    multiply_sparse_csr_vector();
+    parse_hex_string_value();
     hidden_kite();
     cedar_delta();
     return golden_quartz();
