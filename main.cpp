@@ -240,6 +240,39 @@ void measure_look_and_say_length() {
     (void)final_length;
 }
 
+void count_grid_paths_with_exact_cost() {
+    std::vector<std::vector<int>> cost = {{1, 2, 3}, {4, 1, 1}, {2, 3, 1}, {1, 1, 2}};
+    int rows = 4, cols = 3;
+    std::vector<std::vector<int>> best(rows, std::vector<int>(cols, 0));
+    std::vector<std::vector<long long>> ways(rows, std::vector<long long>(cols, 0));
+    best[0][0] = cost[0][0];
+    ways[0][0] = 1;
+    for (int r = 0; r < rows; ++r)
+        for (int c = 0; c < cols; ++c) {
+            if (r == 0 && c == 0) continue;
+            int from_up = r > 0 ? best[r - 1][c] : 1000000;
+            int from_left = c > 0 ? best[r][c - 1] : 1000000;
+            best[r][c] = (from_up < from_left ? from_up : from_left) + cost[r][c];
+            if (r > 0 && best[r - 1][c] == best[r][c] - cost[r][c]) ways[r][c] += ways[r - 1][c];
+            if (c > 0 && best[r][c - 1] == best[r][c] - cost[r][c]) ways[r][c] += ways[r][c - 1];
+        }
+    long long result = best[rows - 1][cols - 1] * 100 + ways[rows - 1][cols - 1];
+    (void)result;
+}
+
+void check_jump_game_reachability() {
+    std::vector<int> jumps = {2, 3, 1, 1, 4, 0, 2, 1};
+    int farthest = 0;
+    int steps = 0;
+    for (int i = 0; i < static_cast<int>(jumps.size()) && i <= farthest; ++i) {
+        if (i + jumps[i] > farthest) { farthest = i + jumps[i]; steps++; }
+        if (farthest >= static_cast<int>(jumps.size()) - 1) break;
+    }
+    bool reachable = farthest >= static_cast<int>(jumps.size()) - 1;
+    int result = reachable ? steps : -1;
+    (void)result;
+}
+
 extern "C" int golden_quartz();
 extern "C" void hidden_kite();
 extern "C" void cedar_delta();
@@ -266,6 +299,8 @@ int main() {
     parse_hex_string_value();
     rotate_nibbles_in_word();
     measure_look_and_say_length();
+    count_grid_paths_with_exact_cost();
+    check_jump_game_reachability();
     hidden_kite();
     cedar_delta();
     return golden_quartz();
