@@ -159,23 +159,6 @@ void search_sorted_matrix_target() {
     (void)result;
 }
 
-void measure_elias_omega_length() {
-    unsigned int values[4] = {1u, 2u, 9u, 100u};
-    int total = 0;
-    for (unsigned int v : values) {
-        int length = 1;
-        while (v > 1u) {
-            int bits = 0;
-            for (unsigned int t = v; t != 0u; t >>= 1) ++bits;
-            length += bits;
-            v = static_cast<unsigned int>(bits - 1);
-        }
-        total += length;
-    }
-    int result = total;
-    (void)result;
-}
-
 void multiply_sparse_csr_vector() {
     std::vector<int> row_ptr = {0, 2, 3, 5, 6};
     std::vector<int> col_idx = {0, 2, 1, 0, 3, 2};
@@ -189,24 +172,6 @@ void multiply_sparse_csr_vector() {
     }
     long long result = checksum;
     (void)result;
-}
-
-void parse_hex_string_value() {
-    std::string hex = "0x1A3F9c";
-    std::size_t start = (hex.size() > 2 && hex[0] == '0' && (hex[1] == 'x' || hex[1] == 'X')) ? 2 : 0;
-    unsigned long value = 0;
-    bool ok = start < hex.size();
-    for (std::size_t i = start; i < hex.size(); ++i) {
-        char c = hex[i];
-        int digit;
-        if (c >= '0' && c <= '9') digit = c - '0';
-        else if (c >= 'a' && c <= 'f') digit = c - 'a' + 10;
-        else if (c >= 'A' && c <= 'F') digit = c - 'A' + 10;
-        else { ok = false; break; }
-        value = value * 16 + static_cast<unsigned long>(digit);
-    }
-    (void)ok;
-    (void)value;
 }
 
 void rotate_nibbles_in_word() {
@@ -294,9 +259,7 @@ int main() {
     compute_weighted_average();
     measure_largest_histogram_rectangle();
     search_sorted_matrix_target();
-    measure_elias_omega_length();
     multiply_sparse_csr_vector();
-    parse_hex_string_value();
     rotate_nibbles_in_word();
     measure_look_and_say_length();
     count_grid_paths_with_exact_cost();
