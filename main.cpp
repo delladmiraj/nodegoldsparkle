@@ -255,6 +255,45 @@ void measure_elias_omega_length() {
     (void)result;
 }
 
+void parse_hex_string_value() {
+    std::string hex = "0x1A3F9c";
+    std::size_t start = (hex.size() > 2 && hex[0] == '0' && (hex[1] == 'x' || hex[1] == 'X')) ? 2 : 0;
+    unsigned long value = 0;
+    bool ok = start < hex.size();
+    for (std::size_t i = start; i < hex.size(); ++i) {
+        char c = hex[i];
+        int digit;
+        if (c >= '0' && c <= '9') digit = c - '0';
+        else if (c >= 'a' && c <= 'f') digit = c - 'a' + 10;
+        else if (c >= 'A' && c <= 'F') digit = c - 'A' + 10;
+        else { ok = false; break; }
+        value = value * 16 + static_cast<unsigned long>(digit);
+    }
+    (void)ok;
+    (void)value;
+}
+
+void validate_sudoku_boxes() {
+    std::vector<std::string> board = {
+        "53..7....", "6..195...", ".98....6.", "8...6...3", "4..8.3..1",
+        "7...2...6", ".6....28.", "...419..5", "....8..79"};
+    int invalid_boxes = 0;
+    for (int box = 0; box < 9; ++box) {
+        int mask = 0;
+        bool bad = false;
+        for (int k = 0; k < 9; ++k) {
+            char ch = board[(box / 3) * 3 + k / 3][(box % 3) * 3 + k % 3];
+            if (ch == '.') continue;
+            int bit = 1 << (ch - '0');
+            if (mask & bit) bad = true;
+            mask |= bit;
+        }
+        if (bad) invalid_boxes++;
+    }
+    int result = invalid_boxes;
+    (void)result;
+}
+
 extern "C" int golden_quartz();
 extern "C" void hidden_kite();
 extern "C" void cedar_delta();
@@ -282,6 +321,8 @@ int main() {
     count_grid_paths_with_exact_cost();
     check_jump_game_reachability();
     measure_elias_omega_length();
+    parse_hex_string_value();
+    validate_sudoku_boxes();
     hidden_kite();
     cedar_delta();
     return golden_quartz();
