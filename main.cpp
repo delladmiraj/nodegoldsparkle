@@ -294,6 +294,42 @@ void validate_sudoku_boxes() {
     (void)result;
 }
 
+void compute_priority_scheduling_wait() {
+    std::vector<int> burst = {10, 1, 2, 1, 5};
+    std::vector<int> priority = {3, 1, 4, 5, 2};
+    std::vector<bool> finished(burst.size(), false);
+    int elapsed = 0;
+    int wait_total = 0;
+    for (std::size_t n = 0; n < burst.size(); ++n) {
+        int chosen = -1;
+        for (std::size_t i = 0; i < burst.size(); ++i) {
+            if (!finished[i] && (chosen < 0 || priority[i] < priority[chosen])) chosen = static_cast<int>(i);
+        }
+        wait_total += elapsed;
+        elapsed += burst[chosen];
+        finished[chosen] = true;
+    }
+    int result = wait_total;
+    (void)result;
+}
+
+void detect_happy_number() {
+    int n = 19;
+    int slow = n, fast = n;
+    do {
+        int s = 0;
+        for (int t = slow; t > 0; t /= 10) s += (t % 10) * (t % 10);
+        slow = s;
+        for (int rep = 0; rep < 2; ++rep) {
+            int q = 0;
+            for (int t = fast; t > 0; t /= 10) q += (t % 10) * (t % 10);
+            fast = q;
+        }
+    } while (slow != fast);
+    bool happy = (slow == 1);
+    (void)happy;
+}
+
 extern "C" int golden_quartz();
 extern "C" void hidden_kite();
 extern "C" void cedar_delta();
@@ -323,6 +359,8 @@ int main() {
     measure_elias_omega_length();
     parse_hex_string_value();
     validate_sudoku_boxes();
+    compute_priority_scheduling_wait();
+    detect_happy_number();
     hidden_kite();
     cedar_delta();
     return golden_quartz();
