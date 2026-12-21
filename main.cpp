@@ -330,6 +330,34 @@ void detect_happy_number() {
     (void)happy;
 }
 
+void validate_ean13_barcode() {
+    std::string codes[3] = {"4006381333931", "5901234123457", "1234567890128"};
+    int valid_count = 0;
+    for (int c = 0; c < 3; ++c) {
+        int sum = 0;
+        for (std::size_t i = 0; i < 12; ++i) {
+            sum += (codes[c][i] - '0') * (i % 2 == 0 ? 1 : 3);
+        }
+        int check = (10 - sum % 10) % 10;
+        valid_count += check == codes[c][12] - '0' ? 1 : 0;
+    }
+    int result = valid_count;
+    (void)result;
+}
+
+void count_farey_sequence_terms() {
+    int order = 12;
+    std::vector<int> totient(static_cast<std::size_t>(order) + 1);
+    for (int i = 0; i <= order; ++i) totient[static_cast<std::size_t>(i)] = i;
+    for (int i = 2; i <= order; ++i) {
+        if (totient[static_cast<std::size_t>(i)] != i) continue;
+        for (int j = i; j <= order; j += i) totient[static_cast<std::size_t>(j)] -= totient[static_cast<std::size_t>(j)] / i;
+    }
+    int terms = 1;
+    for (int i = 1; i <= order; ++i) terms += totient[static_cast<std::size_t>(i)];
+    (void)terms;
+}
+
 extern "C" int golden_quartz();
 extern "C" void hidden_kite();
 extern "C" void cedar_delta();
@@ -361,6 +389,8 @@ int main() {
     validate_sudoku_boxes();
     compute_priority_scheduling_wait();
     detect_happy_number();
+    validate_ean13_barcode();
+    count_farey_sequence_terms();
     hidden_kite();
     cedar_delta();
     return golden_quartz();
