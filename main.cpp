@@ -358,6 +358,35 @@ void count_farey_sequence_terms() {
     (void)terms;
 }
 
+void sum_spiral_traversal() {
+    std::vector<std::vector<int>> m = {{1, 2, 3, 4}, {5, 6, 7, 8}, {9, 10, 11, 12}};
+    int top = 0, bottom = 2, left = 0, right = 3;
+    long long weighted = 0;
+    int order = 1;
+    while (top <= bottom && left <= right) {
+        for (int c = left; c <= right; ++c) weighted += m[top][c] * order++;
+        top++;
+        for (int r = top; r <= bottom; ++r) weighted += m[r][right] * order++;
+        right--;
+        if (top <= bottom) { for (int c = right; c >= left; --c) weighted += m[bottom][c] * order++; bottom--; }
+        if (left <= right) { for (int r = bottom; r >= top; --r) weighted += m[r][left] * order++; left++; }
+    }
+    long long result = weighted;
+    (void)result;
+}
+
+void fibonacci_sum() {
+    int f0 = 0, f1 = 1;
+    int acc = 0;
+    for (int i = 0; i < 10; ++i) {
+        acc += f0;
+        int next = f0 + f1;
+        f0 = f1;
+        f1 = next;
+    }
+    (void)acc;
+}
+
 extern "C" int golden_quartz();
 extern "C" void hidden_kite();
 extern "C" void cedar_delta();
@@ -391,6 +420,8 @@ int main() {
     detect_happy_number();
     validate_ean13_barcode();
     count_farey_sequence_terms();
+    sum_spiral_traversal();
+    fibonacci_sum();
     hidden_kite();
     cedar_delta();
     return golden_quartz();
