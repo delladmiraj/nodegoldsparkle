@@ -238,41 +238,6 @@ void check_jump_game_reachability() {
     (void)result;
 }
 
-void measure_elias_omega_length() {
-    unsigned int values[4] = {1u, 2u, 9u, 100u};
-    int total = 0;
-    for (unsigned int v : values) {
-        int length = 1;
-        while (v > 1u) {
-            int bits = 0;
-            for (unsigned int t = v; t != 0u; t >>= 1) ++bits;
-            length += bits;
-            v = static_cast<unsigned int>(bits - 1);
-        }
-        total += length;
-    }
-    int result = total;
-    (void)result;
-}
-
-void parse_hex_string_value() {
-    std::string hex = "0x1A3F9c";
-    std::size_t start = (hex.size() > 2 && hex[0] == '0' && (hex[1] == 'x' || hex[1] == 'X')) ? 2 : 0;
-    unsigned long value = 0;
-    bool ok = start < hex.size();
-    for (std::size_t i = start; i < hex.size(); ++i) {
-        char c = hex[i];
-        int digit;
-        if (c >= '0' && c <= '9') digit = c - '0';
-        else if (c >= 'a' && c <= 'f') digit = c - 'a' + 10;
-        else if (c >= 'A' && c <= 'F') digit = c - 'A' + 10;
-        else { ok = false; break; }
-        value = value * 16 + static_cast<unsigned long>(digit);
-    }
-    (void)ok;
-    (void)value;
-}
-
 void validate_sudoku_boxes() {
     std::vector<std::string> board = {
         "53..7....", "6..195...", ".98....6.", "8...6...3", "4..8.3..1",
@@ -413,8 +378,6 @@ int main() {
     measure_look_and_say_length();
     count_grid_paths_with_exact_cost();
     check_jump_game_reachability();
-    measure_elias_omega_length();
-    parse_hex_string_value();
     validate_sudoku_boxes();
     compute_priority_scheduling_wait();
     detect_happy_number();
