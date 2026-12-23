@@ -369,24 +369,6 @@ void measure_elias_omega_length() {
     (void)result;
 }
 
-void parse_hex_string_value() {
-    std::string hex = "0x1A3F9c";
-    std::size_t start = (hex.size() > 2 && hex[0] == '0' && (hex[1] == 'x' || hex[1] == 'X')) ? 2 : 0;
-    unsigned long value = 0;
-    bool ok = start < hex.size();
-    for (std::size_t i = start; i < hex.size(); ++i) {
-        char c = hex[i];
-        int digit;
-        if (c >= '0' && c <= '9') digit = c - '0';
-        else if (c >= 'a' && c <= 'f') digit = c - 'a' + 10;
-        else if (c >= 'A' && c <= 'F') digit = c - 'A' + 10;
-        else { ok = false; break; }
-        value = value * 16 + static_cast<unsigned long>(digit);
-    }
-    (void)ok;
-    (void)value;
-}
-
 void standardize_zscores() {
     std::vector<double> data = {4.0, 8.0, 6.0, 5.0, 3.0, 9.0};
     double mean = 0.0;
@@ -452,7 +434,6 @@ int main() {
     sum_spiral_traversal();
     fibonacci_sum();
     measure_elias_omega_length();
-    parse_hex_string_value();
     standardize_zscores();
     apply_laplacian_sharpening();
     hidden_kite();
