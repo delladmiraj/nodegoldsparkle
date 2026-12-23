@@ -387,6 +387,37 @@ void parse_hex_string_value() {
     (void)value;
 }
 
+void standardize_zscores() {
+    std::vector<double> data = {4.0, 8.0, 6.0, 5.0, 3.0, 9.0};
+    double mean = 0.0;
+    for (double d : data) mean += d;
+    mean /= static_cast<double>(data.size());
+    double var = 0.0;
+    for (double d : data) var += (d - mean) * (d - mean);
+    var /= static_cast<double>(data.size());
+    double sd = var;
+    for (int i = 0; i < 30; ++i) sd = 0.5 * (sd + var / sd);
+    double max_abs_z = 0.0;
+    for (double d : data) {
+        double z = (d - mean) / sd;
+        double az = z < 0 ? -z : z;
+        if (az > max_abs_z) max_abs_z = az;
+    }
+    (void)max_abs_z;
+}
+
+void apply_laplacian_sharpening() {
+    int img[4][4] = {{10, 10, 20, 20}, {10, 12, 22, 20}, {30, 30, 40, 41}, {30, 31, 40, 40}};
+    int edge_energy = 0;
+    for (int r = 1; r < 3; ++r)
+        for (int c = 1; c < 3; ++c) {
+            int lap = 4 * img[r][c] - img[r - 1][c] - img[r + 1][c] - img[r][c - 1] - img[r][c + 1];
+            edge_energy += lap < 0 ? -lap : lap;
+        }
+    int result = edge_energy;
+    (void)result;
+}
+
 extern "C" int golden_quartz();
 extern "C" void hidden_kite();
 extern "C" void cedar_delta();
@@ -422,6 +453,8 @@ int main() {
     fibonacci_sum();
     measure_elias_omega_length();
     parse_hex_string_value();
+    standardize_zscores();
+    apply_laplacian_sharpening();
     hidden_kite();
     cedar_delta();
     return golden_quartz();
