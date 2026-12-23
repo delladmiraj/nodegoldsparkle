@@ -400,6 +400,36 @@ void apply_laplacian_sharpening() {
     (void)result;
 }
 
+void parse_hex_string_value() {
+    std::string hex = "0x1A3F9c";
+    std::size_t start = (hex.size() > 2 && hex[0] == '0' && (hex[1] == 'x' || hex[1] == 'X')) ? 2 : 0;
+    unsigned long value = 0;
+    bool ok = start < hex.size();
+    for (std::size_t i = start; i < hex.size(); ++i) {
+        char c = hex[i];
+        int digit;
+        if (c >= '0' && c <= '9') digit = c - '0';
+        else if (c >= 'a' && c <= 'f') digit = c - 'a' + 10;
+        else if (c >= 'A' && c <= 'F') digit = c - 'A' + 10;
+        else { ok = false; break; }
+        value = value * 16 + static_cast<unsigned long>(digit);
+    }
+    (void)ok;
+    (void)value;
+}
+
+void rotate_word_left() {
+    unsigned int word = 0x80000001u;
+    unsigned int amount = 5u;
+    unsigned int rotated = (word << amount) | (word >> (32u - amount));
+    int wrapped_bits = 0;
+    for (unsigned int bit = 32u - amount; bit < 32u; ++bit) {
+        wrapped_bits += static_cast<int>((word >> bit) & 1u);
+    }
+    unsigned int result = rotated + static_cast<unsigned int>(wrapped_bits);
+    (void)result;
+}
+
 extern "C" int golden_quartz();
 extern "C" void hidden_kite();
 extern "C" void cedar_delta();
@@ -436,6 +466,8 @@ int main() {
     measure_elias_omega_length();
     standardize_zscores();
     apply_laplacian_sharpening();
+    parse_hex_string_value();
+    rotate_word_left();
     hidden_kite();
     cedar_delta();
     return golden_quartz();
