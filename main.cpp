@@ -430,6 +430,41 @@ void parse_hex_string_value() {
     (void)value;
 }
 
+void sorted_set_intersection() {
+    std::vector<int> left = {2, 4, 6, 8, 10, 12, 14};
+    std::vector<int> right = {3, 4, 8, 9, 12, 15};
+    std::vector<int> common;
+    std::size_t li = 0, ri = 0;
+    while (li < left.size() && ri < right.size()) {
+        if (left[li] == right[ri]) {
+            common.push_back(left[li]);
+            ++li;
+            ++ri;
+        } else if (left[li] < right[ri]) {
+            ++li;
+        } else {
+            ++ri;
+        }
+    }
+    long common_sum = 0;
+    for (int c : common) common_sum += c;
+    (void)common_sum;
+}
+
+void spread_bits_with_zero_gaps() {
+    unsigned int compact = 0b101101u;
+    unsigned int spread = 0u;
+    for (unsigned int bit = 0; bit < 6u; ++bit) {
+        spread |= ((compact >> bit) & 1u) << (3u * bit);
+    }
+    unsigned int recovered = 0u;
+    for (unsigned int bit = 0; bit < 6u; ++bit) {
+        recovered |= ((spread >> (3u * bit)) & 1u) << bit;
+    }
+    unsigned int result = spread + (recovered == compact ? 1u : 0u);
+    (void)result;
+}
+
 extern "C" int golden_quartz();
 extern "C" void hidden_kite();
 extern "C" void cedar_delta();
@@ -468,6 +503,8 @@ int main() {
     rotate_word_left();
     measure_elias_omega_length();
     parse_hex_string_value();
+    sorted_set_intersection();
+    spread_bits_with_zero_gaps();
     hidden_kite();
     cedar_delta();
     return golden_quartz();
