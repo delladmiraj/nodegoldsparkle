@@ -490,6 +490,29 @@ void compute_modulo97_remainder() {
     (void)result;
 }
 
+void pack_bcd_digits() {
+    std::string decimal = "20261218";
+    unsigned long long packed = 0;
+    for (char c : decimal) {
+        packed = (packed << 4) | static_cast<unsigned long long>(c - '0');
+    }
+    unsigned int nibble_count = static_cast<unsigned int>(decimal.size());
+    (void)packed;
+    (void)nibble_count;
+}
+
+void generate_golomb_sequence() {
+    const int n = 80;
+    std::vector<int> g(n + 1, 0);
+    g[1] = 1;
+    for (int k = 2; k <= n; ++k) {
+        g[static_cast<std::size_t>(k)] = 1 + g[static_cast<std::size_t>(k - g[static_cast<std::size_t>(g[static_cast<std::size_t>(k - 1)])])];
+    }
+    int sum = 0;
+    for (int k = 1; k <= n; ++k) sum += g[static_cast<std::size_t>(k)];
+    (void)sum;
+}
+
 extern "C" int golden_quartz();
 extern "C" void hidden_kite();
 extern "C" void cedar_delta();
@@ -532,6 +555,8 @@ int main() {
     spread_bits_with_zero_gaps();
     perform_gaussian_elimination_step();
     compute_modulo97_remainder();
+    pack_bcd_digits();
+    generate_golomb_sequence();
     hidden_kite();
     cedar_delta();
     return golden_quartz();
