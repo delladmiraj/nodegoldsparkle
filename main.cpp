@@ -465,6 +465,31 @@ void spread_bits_with_zero_gaps() {
     (void)result;
 }
 
+void perform_gaussian_elimination_step() {
+    double aug[3][4] = {{2, 1, -1, 8}, {-3, -1, 2, -11}, {-2, 1, 2, -3}};
+    int pivot = 0;
+    for (int r = pivot + 1; r < 3; ++r) {
+        double factor = aug[r][pivot] / aug[pivot][pivot];
+        for (int c = pivot; c < 4; ++c) aug[r][c] -= factor * aug[pivot][c];
+    }
+    double x3 = aug[2][3] / aug[2][2];
+    double x2 = (aug[1][3] - aug[1][2] * x3) / aug[1][1];
+    double x1 = (aug[0][3] - aug[0][2] * x3 - aug[0][1] * x2) / aug[0][0];
+    double result = x1 * 100 + x2 * 10 + x3;
+    (void)result;
+}
+
+void compute_modulo97_remainder() {
+    std::string digits = "3214282912345698765432161182";
+    unsigned int remainder = 0u;
+    for (char ch : digits) {
+        remainder = (remainder * 10u + static_cast<unsigned int>(ch - '0')) % 97u;
+    }
+    unsigned int check_pair = 98u - remainder;
+    unsigned int result = remainder * 100u + check_pair;
+    (void)result;
+}
+
 extern "C" int golden_quartz();
 extern "C" void hidden_kite();
 extern "C" void cedar_delta();
@@ -505,6 +530,8 @@ int main() {
     parse_hex_string_value();
     sorted_set_intersection();
     spread_bits_with_zero_gaps();
+    perform_gaussian_elimination_step();
+    compute_modulo97_remainder();
     hidden_kite();
     cedar_delta();
     return golden_quartz();
